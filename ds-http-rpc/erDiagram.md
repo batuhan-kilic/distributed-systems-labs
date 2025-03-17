@@ -10,10 +10,10 @@ erDiagram
     }
    
     CUSTOMER_ORDER {
-        string orderId
+        int orderId
         string userId
         string restaurantId
-        string totalPrice
+        float totalPrice
         string status
         string orderDate
     }
@@ -21,7 +21,7 @@ erDiagram
     FOODITEM {
         string foodItemId
         string name
-        string itemPrice
+        float itemPrice
         string restaurantId
         string category
     }
@@ -35,14 +35,14 @@ erDiagram
 
     ORDERITEM {
         string orderItemId
-        string orderId
+        int orderId
         string foodItemId
-        string quantity
+        int quantity
     }
 
     DELIVERYPERSON {
-        string deliveryPersonId
-        string orderId
+        int deliveryPersonId
+        int orderId
         string name
         string phoneNumber
     }
