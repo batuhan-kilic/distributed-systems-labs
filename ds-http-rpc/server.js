@@ -6,7 +6,7 @@ app.use(express.json());
 
 // "Datenbank"
 let customers = [
-  { customerId: "c1", name: "Thomas Frankhauser", email: "frankhauser@example.com", phoneNumber: "123456789", address: "Musterstraße 1, 12345 Musterstadt" }
+  { customerId: "c1", name: "Thomas Fankhauser", email: "fankhauser@example.com", phoneNumber: "123456789", address: "Musterstraße 1, 12345 Musterstadt" }
 ];
 
 let restaurants = [
