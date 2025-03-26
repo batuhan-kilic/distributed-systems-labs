@@ -1,33 +1,79 @@
-// server.js
-const express = require('express');
+const express = require("express");
 const app = express();
 const port = 3000;
 
-// Middleware um JSON zu parsen
 app.use(express.json());
 
-// Statische Daten für Restaurants und Bestellungen
+// "Datenbank"
+let customers = [
+  { customerId: "c1", name: "Thomas Fankhauser", email: "fankhauser@example.com", phoneNumber: "123456789", address: "Musterstraße 1, 12345 Musterstadt" }
+];
+
 let restaurants = [
-  { restaurantId: "r1", name: "La Spaghetti", address: "Hauptstraße 5", cuisineType: "Italian" },
-  { restaurantId: "r2", name: "Naruto Goku Sushi", address: "Max-Planck-Straße 39", cuisineType: "Asian" }
+  { restaurantId: "r1", name: "Pizza Palace", address: "Hauptstraße 10", cuisineType: "Italian" },
+  { restaurantId: "r2", name: "Sushi World", address: "Marktplatz 5", cuisineType: "Japanese" }
 ];
 
-let orders = [
-  { orderId: 1, customerId: "c1", restaurantId: "r1", totalPrice: 15.99, status: "Completed", orderDate: "2025-03-25T14:30:00.000Z" },
-  { orderId: 2, customerId: "c2", restaurantId: "r2", totalPrice: 22.50, status: "Pending", orderDate: "2025-03-25T15:00:00.000Z" }
+let ingredent = [
+  { ingredentId: "f1", name: "Margherita Pizza", itemPrice: 9.99, restaurantId: "r1", category: "Pizza" },
+  { ingredentId: "f2", name: "Sushi Set", itemPrice: 14.99, restaurantId: "r2", category: "Sushi" }
 ];
 
-// Endpunkt für Restaurants
-app.get('/restaurants', (req, res) => {
-  res.json(restaurants);
+let orders = {};
+let orderCounter = 1;
+let orderItems = [];
+
+// JSON-RPC API Endpoint
+
+app.post("/rpc", (req, res) => {
+  const { jsonrpc, method, params, id } = req.body;
+
+  if (jsonrpc !== "2.0" || !method || id === undefined) {
+    return res.json({ jsonrpc: "2.0", error: { code: -32600, message: "Invalid Request" }, id: null });
+  }
+
+  let result;
+
+  switch (method) {
+    case "getRestaurants":
+      result = restaurants.filter(r => (!params.location || r.address.includes(params.location)) && (!params.cuisine || r.cuisineType === params.cuisine));
+      break;
+    
+    case "placeOrder":
+      if (!params.customerId || !params.restaurantId || !params.items) {
+        return res.json({ jsonrpc: "2.0", error: { code: -32602, message: "Invalid params" }, id });
+      }
+      let orderId = `o${orderCounter++}`;
+      orders[orderId] = { orderId, ...params, status: "pending", orderDate: new Date().toISOString() };
+      params.items.forEach(item => orderItems.push({ orderId, ingredentId: item.ingredentId, quantity: item.quantity }));
+      result = { orderId, status: "pending", estimatedDelivery: "30 minutes" };
+      break;
+
+    case "getOpenOrdersForRestaurant":
+      if (!params.restaurantId) {
+        return res.json({ jsonrpc: "2.0", error: { code: -32602, message: "Invalid params" }, id });
+      }
+      result = Object.values(orders).filter(order => order.restaurantId === params.restaurantId && order.status === "pending");
+      break;
+
+    case "cancelOrder":
+      if (!params.orderId || !orders[params.orderId]) {
+        return res.json({ jsonrpc: "2.0", error: { code: -32602, message: "Order not found" }, id });
+      }
+      if (orders[params.orderId].status !== "pending") {
+        return res.json({ jsonrpc: "2.0", error: { code: -32603, message: "Order cannot be canceled" }, id });
+      }
+      delete orders[params.orderId];
+      result = { message: "Order canceled successfully" };
+      break;
+
+    default:
+      return res.json({ jsonrpc: "2.0", error: { code: -32601, message: "Method not found" }, id });
+  }
+
+  res.json({ jsonrpc: "2.0", result, id });
 });
 
-// Endpunkt für Bestellungen
-app.get('/orders', (req, res) => {
-  res.json(orders);
-});
-
-// Server starten
 app.listen(port, () => {
-  console.log(`Server läuft auf http://localhost:${port}`);
+  console.log(`JSON-RPC API läuft auf http://localhost:${port}/rpc`);
 });
