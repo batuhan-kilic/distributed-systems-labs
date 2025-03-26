@@ -15,3 +15,20 @@
 - created node.js server 
 - testing with Postman 
 - pushing the assignment into git 
+
+## 18.03.25 together with @rbatmaz @bakilic @ebischof
+- Renamed ´Fooditem´ to ´Ingredient´
+- Updated the relationship between ´Restaurant´ and ´Ingredient´
+- Committed and pushed the updated er-Diagram to the repository
+
+## 21.03.25 together with @rbatmaz @bakilic @ebischof
+- Worked on understanding and implementing REST
+- Explored the Swagger Editornd defined the first API
+
+## 25.03.2025 together with @rbatmaz @bakilic @ebischof
+- Encountered issues with input handling
+
+## 26.03.2025 together with @rbatmaz @bakilic @ebischof
+- Implemented methods in Server.js
+- Server setup progress
+- Extracted the dataset into its own file
