@@ -18,8 +18,8 @@ erDiagram
         string orderDate
     }
     
-    FOODITEM {
-        string foodItemId
+    INGREDIENT {
+        string ingredientId
         string name
         float itemPrice
         string restaurantId
@@ -36,7 +36,7 @@ erDiagram
     ORDERITEM {
         string orderItemId
         int orderId
-        string foodItemId
+        string ingredientId
         int quantity
     }
 
@@ -48,8 +48,8 @@ erDiagram
     }
     
     CUSTOMER ||--o{ CUSTOMER_ORDER : places
-    FOODITEM ||--|| RESTAURANT : belongs 
-    ORDERITEM ||--o{ FOODITEM : contains
+    INGREDIENT |{--|| RESTAURANT : belongs 
+    ORDERITEM ||--o{ INGREDIENT : contains
     RESTAURANT ||--o{ CUSTOMER_ORDER : receives
     CUSTOMER_ORDER ||--|{ ORDERITEM : contains
     DELIVERYPERSON ||--o{ CUSTOMER_ORDER : delivers

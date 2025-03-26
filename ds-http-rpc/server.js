@@ -6,7 +6,7 @@ app.use(express.json());
 
 // "Datenbank"
 let customers = [
-  { customerId: "c1", name: "Thomas Frankhauser", email: "frankhauser@example.com", phoneNumber: "123456789", address: "Musterstraße 1, 12345 Musterstadt" }
+  { customerId: "c1", name: "Thomas Fankhauser", email: "fankhauser@example.com", phoneNumber: "123456789", address: "Musterstraße 1, 12345 Musterstadt" }
 ];
 
 let restaurants = [
@@ -14,9 +14,9 @@ let restaurants = [
   { restaurantId: "r2", name: "Sushi World", address: "Marktplatz 5", cuisineType: "Japanese" }
 ];
 
-let foodItems = [
-  { foodItemId: "f1", name: "Margherita Pizza", itemPrice: 9.99, restaurantId: "r1", category: "Pizza" },
-  { foodItemId: "f2", name: "Sushi Set", itemPrice: 14.99, restaurantId: "r2", category: "Sushi" }
+let ingredent = [
+  { ingredentId: "f1", name: "Margherita Pizza", itemPrice: 9.99, restaurantId: "r1", category: "Pizza" },
+  { ingredentId: "f2", name: "Sushi Set", itemPrice: 14.99, restaurantId: "r2", category: "Sushi" }
 ];
 
 let orders = {};
@@ -45,7 +45,7 @@ app.post("/rpc", (req, res) => {
       }
       let orderId = `o${orderCounter++}`;
       orders[orderId] = { orderId, ...params, status: "pending", orderDate: new Date().toISOString() };
-      params.items.forEach(item => orderItems.push({ orderId, foodItemId: item.foodItemId, quantity: item.quantity }));
+      params.items.forEach(item => orderItems.push({ orderId, ingredentId: item.ingredentId, quantity: item.quantity }));
       result = { orderId, status: "pending", estimatedDelivery: "30 minutes" };
       break;
 
