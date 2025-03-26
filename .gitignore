@@ -1,6 +1,8 @@
 # ignore all logs
 *.log
 
-# ignore ALL files in unneeded folders
+# ignore all files in unneeded folders
 .idea/
 
+# ignore the weird .DS_Store file that keeps coming up 
+.DS_Store
