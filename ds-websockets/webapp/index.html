@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Delivery Service WS</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: auto; }
+    fieldset { margin-bottom: 1em; }
+    ul { list-style: none; padding: 0; }
+    li { background: #d1bc8a ; margin: 0.25em 0; padding: 0.5em; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<h1>Delivery Service WS</h1>
+
+<fieldset>
+  <legend>Place Order</legend>
+  Customer ID:<br>
+  <input id="custId" placeholder="e.g. c1"><br>
+  Items (JSON array):<br>
+  <textarea id="items" rows="2">[{"orderItemId":"i1","quantity":2}]</textarea><br>
+  <button onclick="placeOrder()">Place Order</button>
+</fieldset>
+
+<fieldset>
+  <legend>Cancel Order</legend>
+  Order ID:<br>
+  <input id="cancelId" placeholder="e.g. 1"><br>
+  <button onclick="cancelOrder()">Cancel</button>
+</fieldset>
+
+<fieldset>
+  <legend>Fetch Open Orders</legend>
+  Restaurant ID:<br>
+  <input id="restId" placeholder="e.g. rest-123"><br>
+  <button onclick="fetchOrders()">Get Orders</button>
+</fieldset>
+
+<h2>Log</h2>
+<ul id="log"></ul>
+
+<script>
+  const socket = new WebSocket(
+          (location.protocol === 'https:' ? 'wss://' : 'ws://')
+          + location.host
+          + '/socket'
+  );
+  const log = document.getElementById('log');
+  function logMsg(m){
+    const li = document.createElement('li');
+    li.textContent = m;
+    log.appendChild(li);
+  }
+
+  socket.addEventListener('open',  () => logMsg('Connected'));
+  socket.addEventListener('close', () => logMsg('Disconnected'));
+  socket.addEventListener('message', e => {
+    // Try to pretty-print JSON
+    try {
+      const msg = JSON.parse(e.data);
+      logMsg(`📨 ${msg.type}: ${JSON.stringify(msg)}`);
+    } catch {
+      logMsg(`📨 ${e.data}`);
+    }
+  });
+
+  function placeOrder() {
+    const customerId = document.getElementById('custId').value.trim();
+    let items;
+    try {
+      items = JSON.parse(document.getElementById('items').value);
+    } catch {
+      return alert('Invalid JSON in items');
+    }
+    socket.send(JSON.stringify({
+      type: 'place_order',
+      customerId,
+      items
+    }));
+  }
+
+  function cancelOrder() {
+    const orderId = Number(document.getElementById('cancelId').value);
+    socket.send(JSON.stringify({
+      type: 'cancel_order',
+      orderId
+    }));
+  }
+
+  function fetchOrders() {
+    const restaurantId = document.getElementById('restId').value.trim();
+    socket.send(JSON.stringify({
+      type: 'get_restaurant_orders',
+      restaurantId
+    }));
+  }
+</script>
+</body>
+</html>
