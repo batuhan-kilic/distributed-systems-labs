@@ -11,7 +11,7 @@
 ### On-demand status:
 - A client can request the latest vitals of any patient.
 ### Alerts dispatch:
-- Alerts are published to a dedicated topic so that a dashboard or paging service can pick them up.
+- Alerts are published to a dedicated topic so that a dashboard can pick them up.
 
 <br></br>
 <br></br>
