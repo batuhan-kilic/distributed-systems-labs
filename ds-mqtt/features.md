@@ -3,13 +3,11 @@
 ### Device registration:
 - Each wearable registers on startup, advertising it's patient ID.
 ### Periodic data publishing:
-- Wearables send HR (heart rate) and SpO2 (oxygen levels) every 10 seconds.
+- Wearables send HR (heart rate) and SpO2 (oxygen levels) every 5 seconds.
 ### Heartbeat:
 - If a device fails to publish for a specified amount of time, the monitor raises an "offline" alert.
 ### Threshold alerts:
 - If HR or SpO2 crosses critical bounds, the monitor publishes a high-priority alert.
-### On-demand status:
-- A client can request the latest vitals of any patient.
 ### Alerts dispatch:
 - Alerts are published to a dedicated topic so that a dashboard can pick them up.
 
