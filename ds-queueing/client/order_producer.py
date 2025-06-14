@@ -13,8 +13,9 @@ def main():
             order = {
                 "orderId": str(uuid.uuid4()),
                 "createdAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                "items": [{"sku":"BOX-XL","quantity":1}],
-                "destination": {"name":"Max Mustermann","address":"Musterstraße 1"}
+                "items": [{"sku":"BOX-XL","quantity":1},
+                          {"sku":"BOX-S","quantity":1}],
+                "destination": {"name":"Max Mustermann","address":"Musterstraße 1, 12345 Musterstadt", "contact": "+4901701234567"},
             }
             ch.basic_publish(
                 exchange='',
