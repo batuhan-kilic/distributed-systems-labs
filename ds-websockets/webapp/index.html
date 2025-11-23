@@ -7,7 +7,7 @@
     body { font-family: sans-serif; max-width: 600px; margin: auto; }
     fieldset { margin-bottom: 1em; }
     ul { list-style: none; padding: 0; }
-    li { background: #d1bc8a ; margin: 0.25em 0; padding: 0.5em; border-radius: 4px; }
+    li { background: #d1bc8a; margin: 0.25em 0; padding: 0.5em; border-radius: 4px; }
   </style>
 </head>
 <body>
@@ -31,8 +31,6 @@
 
 <fieldset>
   <legend>Fetch Open Orders</legend>
-  Restaurant ID:<br>
-  <input id="restId" placeholder="e.g. rest-123"><br>
   <button onclick="fetchOrders()">Get Orders</button>
 </fieldset>
 
@@ -41,10 +39,11 @@
 
 <script>
   const socket = new WebSocket(
-          (location.protocol === 'https:' ? 'wss://' : 'ws://')
-          + location.host
-          + '/socket'
+    (location.protocol === 'https:' ? 'wss://' : 'ws://')
+    + location.host
+    + '/socket'
   );
+
   const log = document.getElementById('log');
   function logMsg(m){
     const li = document.createElement('li');
@@ -55,7 +54,6 @@
   socket.addEventListener('open',  () => logMsg('Connected'));
   socket.addEventListener('close', () => logMsg('Disconnected'));
   socket.addEventListener('message', e => {
-    // Try to pretty-print JSON
     try {
       const msg = JSON.parse(e.data);
       logMsg(`📨 ${msg.type}: ${JSON.stringify(msg)}`);
@@ -88,10 +86,9 @@
   }
 
   function fetchOrders() {
-    const restaurantId = document.getElementById('restId').value.trim();
     socket.send(JSON.stringify({
       type: 'get_restaurant_orders',
-      restaurantId
+      restaurantId: "default"
     }));
   }
 </script>
