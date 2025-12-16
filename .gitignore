@@ -1,0 +1,19 @@
+# Zip archives (must never be committed)
+*.zip
+
+# Node / build artifacts
+node_modules/
+dist/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+
+# IDE / Editor
+.idea/
+.vscode/
+
+# Environment files
+.env

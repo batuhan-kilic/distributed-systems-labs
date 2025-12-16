@@ -1,0 +1,66 @@
+enum CuisineType {
+  ITALIAN
+  CHINESE
+  INDIAN
+  MEXICAN
+  GERMAN
+}
+
+enum OrderStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+type Restaurant {
+  restaurantId: ID!
+  name: String!
+  address: String!
+  cuisineType: CuisineType!
+}
+
+type Customer {
+  customerId: ID!
+  name: String!
+  email: String!
+  phoneNumber: String!
+  address: String!
+}
+
+type Ingredient {
+  ingredientId: ID!
+  name: String!
+  itemPrice: Float!
+  restaurantId: ID!
+  category: String!
+}
+
+type OrderItem {
+  ingredientId: ID!
+  quantity: Int!
+}
+
+type Order {
+  orderId: ID!
+  customerId: ID!
+  restaurantId: ID!
+  items: [OrderItem!]!
+  totalPrice: Float!
+  status: OrderStatus!
+}
+
+input OrderItemInput {
+  ingredientId: ID!
+  quantity: Int!
+}
+
+type Query {
+  restaurants(location: String, cuisineType: CuisineType): [Restaurant!]!
+  openOrders(restaurantId: ID!): [Order!]!
+}
+
+type Mutation {
+  placeOrder(customerId: ID!, restaurantId: ID!, items: [OrderItemInput!]!): Order!
+  cancelOrder(orderId: ID!): Boolean!
+}
