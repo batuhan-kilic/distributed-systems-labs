@@ -1,8 +1,19 @@
-# ignore all logs
+# Zip archives (must never be committed)
+*.zip
+
+# Node / build artifacts
+node_modules/
+dist/
+
+# Logs
 *.log
 
-# ignore all files in unneeded folders
-.idea/
-
-# ignore the weird .DS_Store file that keeps coming up 
+# OS files
 .DS_Store
+
+# IDE / Editor
+.idea/
+.vscode/
+
+# Environment files
+.env
